@@ -1,0 +1,78 @@
+{
+    "name": "openyam/hyperf-mongodb",
+    "description": "An Eloquent-style MongoDB ORM for Hyperf with a coroutine-safe GoTask sidecar.",
+    "type": "library",
+    "license": "MIT",
+    "homepage": "https://github.com/openyam/hyperf-mongodb",
+    "keywords": ["hyperf", "mongodb", "orm", "swoole", "gotask"],
+    "support": {
+        "issues": "https://github.com/openyam/hyperf-mongodb/issues",
+        "source": "https://github.com/openyam/hyperf-mongodb"
+    },
+    "require": {
+        "php": ">=8.1",
+        "ext-mongodb": "^1.21 || ^2.0",
+        "ext-swoole": ">=5.0",
+        "hyperf/collection": "^3.1",
+        "hyperf/config": "^3.1",
+        "hyperf/context": "^3.1",
+        "hyperf/contract": "^3.1",
+        "hyperf/di": "^3.1",
+        "hyperf/event": "^3.1",
+        "hyperf/gotask": "^3.0",
+        "hyperf/macroable": "^3.1",
+        "hyperf/paginator": "^3.1",
+        "hyperf/stringable": "^3.1",
+        "nesbot/carbon": "^2.72 || ^3.0"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.0",
+        "hyperf/testing": "^3.1",
+        "mockery/mockery": "^1.6",
+        "phpstan/phpstan": "^1.12 || ^2.0",
+        "phpunit/phpunit": "^10.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "OpenYam\\HyperfMongoDB\\": "src/"
+        },
+        "files": ["src/bson_compat.php"]
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "OpenYam\\HyperfMongoDB\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "hyperf": {
+            "config": "OpenYam\\HyperfMongoDB\\ConfigProvider"
+        }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "archive": {
+        "exclude": [
+            "/vendor",
+            "/composer.lock",
+            "/.phpunit.cache",
+            "/.phpstan-cache",
+            "/.php-cs-fixer.cache"
+        ]
+    },
+    "scripts": {
+        "analyse": "phpstan analyse --no-progress --debug --memory-limit=512M",
+        "check": [
+            "@validate-package",
+            "@test",
+            "@analyse",
+            "@cs-check"
+        ],
+        "coverage-check": "php bin/check-coverage.php .phpunit.cache/coverage.xml 60",
+        "cs-fix": "php-cs-fixer fix",
+        "cs-check": "php-cs-fixer fix --dry-run --diff --sequential",
+        "test": "phpunit --colors=always",
+        "test:coverage": "phpunit --coverage-clover .phpunit.cache/coverage.xml",
+        "validate-package": "composer validate --strict"
+    }
+}
